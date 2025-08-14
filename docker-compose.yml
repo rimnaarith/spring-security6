@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: spring-security-postgres
+    restart: unless-stopped
+    ports:
+      - "5439:5432" # maps host port 5439 to container port 5432
+    environment:
+      POSTGRES_USER: abc168
+      POSTGRES_PASSWORD: abc168!!
+      POSTGRES_DB: my_db
+    volumes:
+      - spring-security-postgres-data:/var/lib/postgresql/data
+    networks:
+      - spring-security-network
+  pgadmin:
+    image: dpage/pgadmin4:9.6.0
+    container_name: spring-security-pgadmin4
+    restart: unless-stopped
+    ports:
+      - "9090:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: rimnaarith@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: 123
+    depends_on:
+      - db
+    volumes:
+      - spring-security-pgadmin-data:/var/lib/pgadmin
+    networks:
+      - spring-security-network
+
+
+volumes:
+  spring-security-postgres-data:
+    name:  spring-security-postgres-data
+  spring-security-pgadmin-data:
+    name: spring-security-pgadmin-data
+
+networks:
+  spring-security-network:
+    name: spring-security-network
+    driver: bridge
